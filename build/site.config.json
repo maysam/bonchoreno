@@ -1,0 +1,11 @@
+{
+  "siteName": "BonChoreNo",
+  "siteUrl": "https://aralel.github.io/bonchoreno",
+  "supportEmail": "support@aralel.com",
+  "privacyEmail": "privacy@aralel.com",
+  "launchNewsEndpoint": "https://api.bonchoreno.com/v1/launch-news",
+  "androidPackage": "com.aralel.bonchoreno",
+  "released": false,
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aralel.bonchoreno",
+  "appStoreUrl": ""
+}

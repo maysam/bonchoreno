@@ -1,0 +1,10 @@
+<form class="launch-news" action="{{launchNewsEndpoint}}" method="post">
+  <label for="launch-email">Eine E-Mail bekommen, wenn die App erscheint</label>
+  <div class="launch-news-row">
+    <input id="launch-email" name="email" type="email" autocomplete="email" required placeholder="du@beispiel.de">
+    <input type="hidden" name="language" value="de">
+    <div class="visually-hidden" aria-hidden="true"><label for="launch-website">Leer lassen</label><input id="launch-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">Benachrichtigen</button>
+  </div>
+  <p class="form-note">Zuerst schicken wir einen Bestätigungslink. Eine E-Mail zum Start, danach löschen wir deine Adresse. <a href="/de/privacy/#launch-news">Datenschutz</a></p>
+</form>

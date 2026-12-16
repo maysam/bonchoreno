@@ -1,0 +1,13 @@
+{
+  "name": "bonchoreno-landing",
+  "private": true,
+  "type": "module",
+  "description": "BonChoreNo website. Static HTML, CSS and small vanilla JavaScript. No dependencies.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node test/rotation.test.mjs",
+    "check": "node test/rotation.test.mjs && node build/build.mjs",
+    "serve": "node build/build.mjs && node build/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,100 @@
+# BonChoreNo website
+
+The landing site specified in [product/specifications/website.md](../product/specifications/website.md). Static HTML, CSS and small vanilla JavaScript. No framework, no dependencies, no cookies, no third-party requests.
+
+## Commands
+
+Needs Node 18 or later.
+
+```sh
+npm run build     # writes dist/
+npm test          # rotation code against product/algorithms/vectors/rotation.json
+npm run serve     # build, then preview on http://localhost:4321 (with the /i/{token} rewrite)
+```
+
+## Layout
+
+```
+landing/
+  pages/            one file per URL: pages/tools/rotation/index.html → /tools/rotation/
+    de/             German pages (/de/...)
+    i/              invitation page, served for every /i/{token}
+  build/
+    build.mjs       adds header, footer, metadata, JSON-LD, sitemap.xml, robots.txt; runs the checks
+    partials/       header, footer and launch-news form, per language
+    site.config.json  site URL, emails, store links, release switch
+    serve.mjs       local preview only
+  static/           copied as is: styles.css, assets/, tools/js/, .well-known/, favicons
+  test/             rotation tests
+  Dockerfile, nginx.conf   production image for Coolify
+```
+
+### Page front matter
+
+Every page starts with a JSON comment:
+
+```html
+<!--
+{
+  "title": "Chore app for couples",            unique, becomes "… · BonChoreNo" (or use fullTitle)
+  "short": "Couples",                          breadcrumb name
+  "description": "…",                          unique, at most about 160 characters
+  "alternate": "/de/for/couples/",             the other language; must point back (hreflang)
+  "scripts": ["/tools/js/chore-chart.js"],     module scripts, only for tools
+  "app": true,                                 adds MobileApplication structured data
+  "noindex": true, "noReferrer": true          for /i/ and 404
+}
+-->
+```
+
+Placeholders in pages and partials: `<!-- stores -->`, `<!-- launch-news -->`, `<!-- screenshot:today -->`, `{{supportEmail}}`, `{{privacyEmail}}`, `{{year}}`. HTML comments are removed from the output. `FAQPage` data is generated from `<details class="faq-item">` blocks, and `BreadcrumbList` from the URL.
+
+### What the build checks
+
+It fails on: duplicate or missing titles and descriptions, broken internal links, `alternate` pages that don't point back, inline scripts or `style=""` (the CSP forbids them), a first load over 100 KB without images, and a tool script over 30 KB. It warns about open `TODO(...)` notes and a missing Today screenshot.
+
+## Before going live
+
+| Item | Where |
+|---|---|
+| Real domain (now `bonchoreno.com`) | `build/site.config.json`, `nginx.conf` (form-action), `.well-known/apple-app-site-association` |
+| Launch-news endpoint with confirmed opt-in on the API. The form posts `email`, `language` and the honeypot `website`; the endpoint must redirect back to the site | `launchNewsEndpoint` in `site.config.json` |
+| Real Today screenshots, EN and DE, 360×780 | `static/assets/screenshots/today-en.avif` + `.png`, `today-de.avif` + `.png`. They appear on the home pages automatically, and the "Start in two minutes" card hides |
+| Register number and VAT ID, legal check of imprint, privacy and terms | `pages/imprint/`, `pages/de/imprint/`, `pages/privacy/`, `pages/de/privacy/`, `pages/terms/` (marked `TODO(legal)`) |
+| Google Play rule for web deletion requests | `pages/delete-account/` |
+| Play App Signing SHA-256 fingerprint | `static/.well-known/assetlinks.json` |
+| Apple Team ID | `static/.well-known/apple-app-site-association` |
+| At release: `"released": true` and the store URLs. Buttons become links and the email form disappears | `build/site.config.json` |
+
+## Deployment: GitHub Pages
+
+The workflow [.github/workflows/pages.yml](../.github/workflows/pages.yml) runs the tests and the build on every push to `main` that touches `landing/`, then publishes `dist/`. No Jekyll: `.nojekyll` is included, so `.well-known/` is served.
+
+1. Push the repository to GitHub.
+2. Settings → Pages → Source: **GitHub Actions**.
+3. Settings → Pages → Custom domain: `bonchoreno.com`, then tick "Enforce HTTPS". Add the DNS records GitHub shows. **A custom domain (or a `<user>.github.io` repository) is required**, because every link starts at `/`. Under `<user>.github.io/bonchoreno/` the styles and links break.
+
+What GitHub Pages can't do, and what we do instead:
+
+| nginx feature | On GitHub Pages |
+|---|---|
+| Content-Security-Policy header | Same policy as a `<meta>` tag in every page. `frame-ancestors` (clickjacking protection) is lost, since it works only as a header |
+| HSTS, `X-Content-Type-Options`, `Permissions-Policy` headers | Not available. GitHub forces HTTPS once "Enforce HTTPS" is on |
+| `/i/{token}` rewrite | The 404 page forwards `/i/{token}` to `/i/#{token}`. If the app is installed, App Links and universal links open it before the page loads. The first response has status 404 |
+| `noindex` and `no-referrer` headers on `/i/` | The same as meta tags in the page |
+| `apple-app-site-association` as `application/json` | Served without a JSON content type. Apple's CDN usually accepts this, but test it with a real iPhone before the iOS release |
+| Server logs for counting visits | Not available. GitHub gives no visit numbers. Counting needs a self-hosted tool, or stay with Coolify |
+
+## Deployment: Coolify
+
+1. New resource → Dockerfile, base directory `landing/`.
+2. Domain `bonchoreno.com` (and `www` redirect) in Coolify; Traefik terminates HTTPS.
+3. The container serves static files only, so the site stays up when the API is down.
+
+nginx sets the Content-Security-Policy, HSTS and other headers, rewrites `/i/{token}` to the invitation page with `Referrer-Policy: no-referrer` and `X-Robots-Tag: noindex`, and serves the `.well-known` files as JSON. Visits are counted from nginx logs (kept 14 days, as the privacy policy says).
+
+## Pages in this version
+
+Home, features (chores, rewards, shopping), for couples, families and roommates, free tools (chore chart generator, rotation calculator), cleaning checklist printable, two guides, privacy, terms, support, delete account, imprint, invitation, 404. German: home, for couples, Putzplan-Generator, Impressum, Datenschutz.
+
+Expenses and routines get pages only when they exist in the app (Phase 2).
