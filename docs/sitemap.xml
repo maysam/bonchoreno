@@ -2,100 +2,108 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://maysam.github.io/bonchoreno/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://maysam.github.io/bonchoreno/"/>
   </url>
   <url>
     <loc>https://maysam.github.io/bonchoreno/de/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://maysam.github.io/bonchoreno/"/>
   </url>
   <url>
     <loc>https://maysam.github.io/bonchoreno/de/for/couples/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/for/couples/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/for/couples/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/for/couples/"/>
   </url>
   <url>
     <loc>https://maysam.github.io/bonchoreno/de/imprint/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/imprint/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/imprint/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/imprint/"/>
   </url>
   <url>
     <loc>https://maysam.github.io/bonchoreno/de/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/privacy/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/privacy/"/>
   </url>
   <url>
     <loc>https://maysam.github.io/bonchoreno/de/tools/putzplan/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/tools/chore-chart/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/tools/putzplan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/tools/chore-chart/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/delete-account/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://maysam.github.io/bonchoreno/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/features/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/delete-account/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/features/chores/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/features/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/features/rewards/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/features/chores/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/features/shopping/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/features/rewards/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/for/couples/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/for/couples/"/>
+    <loc>https://maysam.github.io/bonchoreno/en/features/shopping/</loc>
+  </url>
+  <url>
+    <loc>https://maysam.github.io/bonchoreno/en/for/couples/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/for/couples/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/for/couples/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/for/families/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/for/families/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/for/roommates/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/for/roommates/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/guides/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/guides/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/guides/how-rotation-works/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/guides/how-rotation-works/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/guides/split-chores-fairly/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/guides/split-chores-fairly/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/imprint/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/imprint/"/>
+    <loc>https://maysam.github.io/bonchoreno/en/imprint/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/imprint/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/imprint/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/printables/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/printables/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/printables/cleaning-checklist/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/printables/cleaning-checklist/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/privacy/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/privacy/"/>
+    <loc>https://maysam.github.io/bonchoreno/en/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/privacy/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/support/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/support/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/terms/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/terms/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/tools/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/tools/</loc>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/tools/chore-chart/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/tools/chore-chart/"/>
+    <loc>https://maysam.github.io/bonchoreno/en/tools/chore-chart/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://maysam.github.io/bonchoreno/de/tools/putzplan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://maysam.github.io/bonchoreno/en/tools/chore-chart/"/>
   </url>
   <url>
-    <loc>https://maysam.github.io/bonchoreno/tools/rotation/</loc>
+    <loc>https://maysam.github.io/bonchoreno/en/tools/rotation/</loc>
   </url>
 </urlset>
