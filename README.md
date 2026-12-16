@@ -8,7 +8,7 @@ Needs Node 18 or later.
 
 ```sh
 npm run build     # writes dist/
-npm test          # rotation code against product/algorithms/vectors/rotation.json
+npm test          # rotation code against test/vectors/rotation.json
 npm run serve     # build, then preview on http://localhost:4321 (with the /i/{token} rewrite)
 ```
 
@@ -25,7 +25,8 @@ landing/
     site.config.json  site URL, emails, store links, release switch
     serve.mjs       local preview only
   static/           copied as is: styles.css, assets/, tools/js/, .well-known/, favicons
-  test/             rotation tests
+  test/             rotation tests, with a copy of the app's shared vectors in test/vectors/.
+                    When ../product/ exists next to this folder, the test fails if the copy is out of date.
   Dockerfile, nginx.conf   production image for Coolify
 ```
 
@@ -68,11 +69,14 @@ It fails on: duplicate or missing titles and descriptions, broken internal links
 
 ## Deployment: GitHub Pages
 
-The workflow [.github/workflows/pages.yml](../.github/workflows/pages.yml) runs the tests and the build on every push to `main` that touches `landing/`, then publishes `dist/`. No Jekyll: `.nojekyll` is included, so `.well-known/` is served.
+This folder is its own repository. The workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) runs the tests and the build on every push to `main`, then publishes `dist/`. No Jekyll: `.nojekyll` is included, so `.well-known/` is served.
 
 1. Push the repository to GitHub.
 2. Settings → Pages → Source: **GitHub Actions**.
-3. Settings → Pages → Custom domain: `bonchoreno.com`, then tick "Enforce HTTPS". Add the DNS records GitHub shows. **A custom domain (or a `<user>.github.io` repository) is required**, because every link starts at `/`. Under `<user>.github.io/bonchoreno/` the styles and links break.
+3. Set `siteUrl` in `build/site.config.json` to where the site lives. A subpath works: with `https://maysam.github.io/bonchoreno`, the build prefixes every link with `/bonchoreno`. Pages are always written with plain `/` links.
+4. Later, with a custom domain: set it in Settings → Pages, tick "Enforce HTTPS", and change `siteUrl` to the domain.
+
+**Under a subpath, app links don't work.** Android and iOS read `/.well-known/` only at the root of the domain, so `/i/{token}` links open the web page instead of the app until the site has its own domain.
 
 What GitHub Pages can't do, and what we do instead:
 

@@ -16,6 +16,14 @@ const partialsDirectory = join(landingDirectory, "build", "partials");
 const outputDirectory = join(landingDirectory, "dist");
 const siteConfig = JSON.parse(readFileSync(join(landingDirectory, "build", "site.config.json"), "utf8"));
 
+// A site served under a subpath (GitHub project pages: https://user.github.io/repo) needs
+// every root link prefixed. Pages are written with "/" links; the prefix is added on output.
+const basePath = new URL(siteConfig.siteUrl).pathname.replace(/\/+$/, "");
+function applyBasePath(text) {
+  if (!basePath) return text;
+  return text.replace(/(\s(?:href|src|srcset|action)=")\/(?!\/)/g, `$1${basePath}/`);
+}
+
 const firstLoadBudgetBytes = 100 * 1024;
 const toolScriptBudgetBytes = 30 * 1024;
 const buildErrors = [];
@@ -274,7 +282,7 @@ function renderPage(page) {
   const footer = replaceTokens(readPartial("footer", languageCode), languageCode);
 
   return `<!doctype html>
-<html lang="${languageCode}">
+<html lang="${languageCode}" data-base="${basePath}">
 <head>
 ${headLines.join("\n")}
 </head>
@@ -308,11 +316,11 @@ for (const page of pages) {
   renderedPages.set(page.urlPath, html);
   const targetPath = join(outputDirectory, page.urlPath, "index.html");
   mkdirSync(dirname(targetPath), { recursive: true });
-  writeFileSync(targetPath, html);
+  writeFileSync(targetPath, applyBasePath(html));
 }
 
 // 404 page is served by nginx from /404.html as well.
-if (renderedPages.has("/404/")) writeFileSync(join(outputDirectory, "404.html"), renderedPages.get("/404/"));
+if (renderedPages.has("/404/")) writeFileSync(join(outputDirectory, "404.html"), applyBasePath(renderedPages.get("/404/")));
 
 // ---------- Sitemap -----------------------------------------------------------
 
@@ -334,7 +342,7 @@ writeFileSync(
 );
 writeFileSync(
   join(outputDirectory, "robots.txt"),
-  `User-agent: *\nDisallow: /i/\n\nSitemap: ${siteConfig.siteUrl}/sitemap.xml\n`,
+  `User-agent: *\nDisallow: ${basePath}/i/\n\nSitemap: ${siteConfig.siteUrl}/sitemap.xml\n`,
 );
 
 // ---------- Checks ------------------------------------------------------------

@@ -1,13 +1,20 @@
 // Checks the website's rotation code against the app's shared test vectors.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { roundRobin, datesEvery, encodeState, decodeState, isValidIsoDate, addDays } from "../static/tools/js/rotation-core.js";
 
 const testDirectory = dirname(fileURLToPath(import.meta.url));
-const vectorFile = join(testDirectory, "..", "..", "product", "algorithms", "vectors", "rotation.json");
-const rotationVectors = JSON.parse(readFileSync(vectorFile, "utf8"));
+// The website repository carries a copy of the app's shared vectors. When the product
+// folder sits next to it (local checkout), the copy must match the original.
+const vectorCopyFile = join(testDirectory, "vectors", "rotation.json");
+const productVectorFile = join(testDirectory, "..", "..", "product", "algorithms", "vectors", "rotation.json");
+const rotationVectors = JSON.parse(readFileSync(vectorCopyFile, "utf8"));
+if (existsSync(productVectorFile)) {
+  assert.deepEqual(rotationVectors, JSON.parse(readFileSync(productVectorFile, "utf8")),
+    "test/vectors/rotation.json is out of date: copy it again from product/algorithms/vectors/rotation.json");
+}
 
 let passedCount = 0;
 for (const vector of rotationVectors.round_robin) {

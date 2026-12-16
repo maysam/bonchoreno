@@ -1,11 +1,10 @@
-# Builds landing/ and publishes it to GitHub Pages.
-# Repository settings → Pages → Source: "GitHub Actions". Set the custom domain there too.
+# Builds the site and publishes it to GitHub Pages.
+# Repository settings → Pages → Source: "GitHub Actions".
 name: Website
 
 on:
   push:
     branches: [main]
-    paths: ["landing/**", "product/algorithms/vectors/rotation.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,11 +25,10 @@ jobs:
         with:
           node-version: 22
       - name: Test and build
-        working-directory: landing
         run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: landing/dist
+          path: dist
 
   deploy:
     needs: build

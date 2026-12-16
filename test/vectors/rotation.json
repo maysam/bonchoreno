@@ -1,0 +1,390 @@
+{
+  "round_robin": [
+    {
+      "name": "three people, nobody away",
+      "order": [
+        "ana",
+        "ben",
+        "chi"
+      ],
+      "dates": [
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-02-06"
+      ],
+      "absences": [],
+      "expected": [
+        {
+          "due": "2027-01-02",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-09",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-16",
+          "member": "chi",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-23",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-30",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-02-06",
+          "member": "chi",
+          "reason": "next_in_turn",
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "name": "two people alternate",
+      "order": [
+        "ana",
+        "ben"
+      ],
+      "dates": [
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-02-06"
+      ],
+      "absences": [],
+      "expected": [
+        {
+          "due": "2027-01-02",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-09",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-16",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-23",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-30",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-02-06",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "name": "ben is away for his turn and is skipped, not made to catch up",
+      "order": [
+        "ana",
+        "ben",
+        "chi"
+      ],
+      "dates": [
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-02-06"
+      ],
+      "absences": [
+        {
+          "member": "ben",
+          "from": "2027-01-08",
+          "to": "2027-01-17"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-02",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-09",
+          "member": "chi",
+          "reason": "skipped_away",
+          "skipped": [
+            "ben"
+          ]
+        },
+        {
+          "due": "2027-01-16",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-23",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-30",
+          "member": "chi",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-02-06",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "name": "everyone away leaves the chore unassigned and keeps the turn",
+      "order": [
+        "ana",
+        "ben"
+      ],
+      "dates": [
+        "2027-01-02",
+        "2027-01-09",
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30",
+        "2027-02-06"
+      ],
+      "absences": [
+        {
+          "member": "ana",
+          "from": "2027-01-16",
+          "to": "2027-01-16"
+        },
+        {
+          "member": "ben",
+          "from": "2027-01-16",
+          "to": "2027-01-16"
+        }
+      ],
+      "expected": [
+        {
+          "due": "2027-01-02",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-09",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-16",
+          "member": null,
+          "reason": "everyone_away",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-23",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-01-30",
+          "member": "ben",
+          "reason": "next_in_turn",
+          "skipped": []
+        },
+        {
+          "due": "2027-02-06",
+          "member": "ana",
+          "reason": "next_in_turn",
+          "skipped": []
+        }
+      ]
+    }
+  ],
+  "effort_balance": [
+    {
+      "name": "least effort wins even with more chores done",
+      "members": [
+        {
+          "id": "ana",
+          "load": 120,
+          "share": 1,
+          "last_did": null
+        },
+        {
+          "id": "ben",
+          "load": 45,
+          "share": 1,
+          "last_did": null
+        },
+        {
+          "id": "chi",
+          "load": 60,
+          "share": 1,
+          "last_did": null
+        }
+      ],
+      "eligible": [
+        "ana",
+        "ben",
+        "chi"
+      ],
+      "expected": {
+        "member": "ben",
+        "reason": "lowest_effort"
+      }
+    },
+    {
+      "name": "half share: 40 of 1 share counts the same as 80 of 2, tie broken by last time",
+      "members": [
+        {
+          "id": "ana",
+          "load": 80,
+          "share": 2,
+          "last_did": "2027-01-03"
+        },
+        {
+          "id": "ben",
+          "load": 40,
+          "share": 1,
+          "last_did": "2027-01-10"
+        }
+      ],
+      "eligible": [
+        "ana",
+        "ben"
+      ],
+      "expected": {
+        "member": "ana",
+        "reason": "tie_longest_since"
+      }
+    },
+    {
+      "name": "never done it counts as longest ago",
+      "members": [
+        {
+          "id": "ana",
+          "load": 30,
+          "share": 1,
+          "last_did": "2027-01-03"
+        },
+        {
+          "id": "ben",
+          "load": 30,
+          "share": 1,
+          "last_did": null
+        }
+      ],
+      "eligible": [
+        "ana",
+        "ben"
+      ],
+      "expected": {
+        "member": "ben",
+        "reason": "tie_longest_since"
+      }
+    },
+    {
+      "name": "lowest person is not eligible",
+      "members": [
+        {
+          "id": "ana",
+          "load": 120,
+          "share": 1,
+          "last_did": null
+        },
+        {
+          "id": "ben",
+          "load": 45,
+          "share": 1,
+          "last_did": null
+        }
+      ],
+      "eligible": [
+        "ana"
+      ],
+      "expected": {
+        "member": "ana",
+        "reason": "lowest_effort"
+      }
+    },
+    {
+      "name": "a share of zero is never chosen",
+      "members": [
+        {
+          "id": "ana",
+          "load": 500,
+          "share": 1,
+          "last_did": null
+        },
+        {
+          "id": "ben",
+          "load": 0,
+          "share": 0,
+          "last_did": null
+        }
+      ],
+      "eligible": [
+        "ana",
+        "ben"
+      ],
+      "expected": {
+        "member": "ana",
+        "reason": "lowest_effort"
+      }
+    },
+    {
+      "name": "nobody available",
+      "members": [
+        {
+          "id": "ana",
+          "load": 0,
+          "share": 1,
+          "last_did": null
+        }
+      ],
+      "eligible": [],
+      "expected": {
+        "member": null,
+        "reason": "nobody_available"
+      }
+    }
+  ]
+}
