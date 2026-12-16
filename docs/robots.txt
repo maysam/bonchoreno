@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /bonchoreno/i/
+
+Sitemap: https://maysam.github.io/bonchoreno/sitemap.xml
