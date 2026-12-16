@@ -24,6 +24,22 @@ function applyBasePath(text) {
   return text.replace(/(\s(?:href|src|srcset|action)=")\/(?!\/)/g, `$1${basePath}/`);
 }
 
+// Farsi is the default language and lives at the root. English is /en/, German is /de/.
+const languages = {
+  fa: { home: "/", locale: "fa", ogLocale: "fa_IR", direction: "rtl", name: "فارسی", skip: "پرش به محتوا", breadcrumb: "مسیر صفحه" },
+  en: { home: "/en/", locale: "en", ogLocale: "en_US", direction: "ltr", name: "English", skip: "Skip to content", breadcrumb: "Breadcrumb" },
+  de: { home: "/de/", locale: "de", ogLocale: "de_DE", direction: "ltr", name: "Deutsch", skip: "Zum Inhalt springen", breadcrumb: "Brotkrümelnavigation" },
+};
+const defaultLanguage = "fa";
+function languageOfPath(urlPath) {
+  if (urlPath.startsWith("/en/")) return "en";
+  if (urlPath.startsWith("/de/")) return "de";
+  return "fa";
+}
+function pathWithoutLanguage(urlPath) {
+  return urlPath.replace(/^\/(?:en|de)\//, "/");
+}
+
 const firstLoadBudgetBytes = 100 * 1024;
 const toolScriptBudgetBytes = 30 * 1024;
 const buildErrors = [];
@@ -61,15 +77,27 @@ const pages = pageSourceFiles.map((sourcePath) => {
   if (!frontMatterMatch) throw new Error(`${relativeSourcePath}: missing front matter comment`);
   const pageMeta = JSON.parse(frontMatterMatch[1]);
   const urlPath = "/" + relativeSourcePath.replace(/index\.html$/, "");
-  const languageCode = urlPath.startsWith("/de/") ? "de" : "en";
-  return { sourcePath: relativeSourcePath, urlPath, languageCode, meta: pageMeta, body: sourceText.slice(frontMatterMatch[0].length) };
+  const languageCode = languageOfPath(urlPath);
+  const translationKey = pageMeta.key || pathWithoutLanguage(urlPath);
+  return { sourcePath: relativeSourcePath, urlPath, languageCode, translationKey, meta: pageMeta, body: sourceText.slice(frontMatterMatch[0].length) };
 });
 
 const pagesByUrl = new Map(pages.map((page) => [page.urlPath, page]));
 
+// Pages with the same translation key are translations of each other.
+const translationGroups = new Map();
+for (const page of pages) {
+  if (!translationGroups.has(page.translationKey)) translationGroups.set(page.translationKey, {});
+  translationGroups.get(page.translationKey)[page.languageCode] = page;
+}
+function translationsOf(page) {
+  return translationGroups.get(page.translationKey) || {};
+}
+
 // ---------- Shared fragments --------------------------------------------------
 
 const storeLabels = {
+  fa: { soon: "به‌زودی", play: "Google Play", appStore: "App Store", getOn: "دریافت از", download: "دریافت از", comingTo: "به‌زودی در" },
   en: { soon: "Coming soon", play: "Google Play", appStore: "App Store", getOn: "Get it on", download: "Download on the", comingTo: "Coming to" },
   de: { soon: "Bald verfügbar", play: "Google Play", appStore: "App Store", getOn: "Jetzt bei", download: "Laden im", comingTo: "Bald bei" },
 };
@@ -105,7 +133,7 @@ function renderTodayScreenshot(languageCode) {
     buildWarnings.add(`Home (${languageCode}): no real Today screenshot at static/${screenshotBase}.avif and .png, so it is left out`);
     return "";
   }
-  const altText = languageCode === "de" ? "Der Heute-Bildschirm von BonChoreNo" : "The Today screen in BonChoreNo";
+  const altText = { fa: "صفحه‌ی امروز در BonChoreNo", de: "Der Heute-Bildschirm von BonChoreNo", en: "The Today screen in BonChoreNo" }[languageCode];
   return `<figure class="screenshot"><picture><source srcset="/${screenshotBase}.avif" type="image/avif"><img src="/${screenshotBase}.png" width="360" height="780" alt="${altText}" fetchpriority="high"></picture></figure>`;
 }
 
@@ -126,7 +154,7 @@ function replaceTokens(html, languageCode) {
 // ---------- Structured data ---------------------------------------------------
 
 function breadcrumbTrail(page) {
-  const homePath = page.languageCode === "de" ? "/de/" : "/";
+  const homePath = languages[page.languageCode].home;
   const trail = [];
   const pathSegments = page.urlPath.slice(homePath.length).split("/").filter(Boolean);
   let ancestorPath = homePath;
@@ -203,7 +231,7 @@ const stylesheetHash = createHash("sha256").update(readFileSync(join(staticDirec
 function renderBreadcrumbNav(page) {
   const trail = breadcrumbTrail(page);
   if (trail.length < 2 || page.meta.hideBreadcrumb) return "";
-  const label = page.languageCode === "de" ? "Brotkrümelnavigation" : "Breadcrumb";
+  const label = languages[page.languageCode].breadcrumb;
   const items = trail.map((trailPage, position) =>
     position === trail.length - 1
       ? `<li><span aria-current="page">${escapeHtml(shortName(trailPage))}</span></li>`
@@ -213,13 +241,14 @@ function renderBreadcrumbNav(page) {
 }
 
 function renderLanguageSwitch(page) {
-  const alternatePath = page.meta.alternate;
-  if (page.languageCode === "en") {
-    const target = alternatePath || "/de/";
-    return `<a class="language-switch" href="${target}" hreflang="de" lang="de">Deutsch</a>`;
-  }
-  const target = alternatePath || "/";
-  return `<a class="language-switch" href="${target}" hreflang="en" lang="en">English</a>`;
+  const translations = translationsOf(page);
+  const links = Object.keys(languages)
+    .filter((otherCode) => otherCode !== page.languageCode)
+    .map((otherCode) => {
+      const target = translations[otherCode] ? translations[otherCode].urlPath : languages[otherCode].home;
+      return `<a class="language-switch" href="${target}" hreflang="${otherCode}" lang="${otherCode}">${languages[otherCode].name}</a>`;
+    });
+  return `<div class="language-switches">${links.join("")}</div>`;
 }
 
 function renderPage(page) {
@@ -246,14 +275,13 @@ function renderPage(page) {
   // frame-ancestors only works as a header, so it is left out here.
   headLines.push(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self' ${new URL(siteConfig.launchNewsEndpoint).origin}; base-uri 'none'; object-src 'none'">`);
   if (meta.noReferrer) headLines.push(`<meta name="referrer" content="no-referrer">`);
-  if (meta.alternate && !meta.noindex) {
-    const englishPath = languageCode === "en" ? urlPath : meta.alternate;
-    const germanPath = languageCode === "de" ? urlPath : meta.alternate;
-    headLines.push(
-      `<link rel="alternate" hreflang="en" href="${siteConfig.siteUrl}${englishPath}">`,
-      `<link rel="alternate" hreflang="de" href="${siteConfig.siteUrl}${germanPath}">`,
-      `<link rel="alternate" hreflang="x-default" href="${siteConfig.siteUrl}${englishPath}">`,
-    );
+  const translations = translationsOf(page);
+  if (!meta.noindex && Object.keys(translations).length > 1) {
+    for (const [translationCode, translatedPage] of Object.entries(translations)) {
+      headLines.push(`<link rel="alternate" hreflang="${translationCode}" href="${siteConfig.siteUrl}${translatedPage.urlPath}">`);
+    }
+    const defaultPage = translations[defaultLanguage] || translations.en || page;
+    headLines.push(`<link rel="alternate" hreflang="x-default" href="${siteConfig.siteUrl}${defaultPage.urlPath}">`);
   }
   headLines.push(
     `<meta property="og:type" content="website">`,
@@ -261,7 +289,7 @@ function renderPage(page) {
     `<meta property="og:title" content="${escapeHtml(meta.ogTitle || meta.title)}">`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}">`,
     `<meta property="og:url" content="${absoluteUrl}">`,
-    `<meta property="og:locale" content="${languageCode === "de" ? "de_DE" : "en_US"}">`,
+    `<meta property="og:locale" content="${languages[languageCode].ogLocale}">`,
     `<meta property="og:image" content="${siteConfig.siteUrl}/assets/og-${languageCode}.png">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
@@ -277,12 +305,12 @@ function renderPage(page) {
   const structuredData = meta.noindex ? "" : buildStructuredData(page, renderedBody);
   if (structuredData) headLines.push(structuredData);
 
-  const skipLabel = languageCode === "de" ? "Zum Inhalt springen" : "Skip to content";
+  const skipLabel = languages[languageCode].skip;
   const header = replaceTokens(readPartial("header", languageCode), languageCode).replace("<!-- language-switch -->", renderLanguageSwitch(page));
   const footer = replaceTokens(readPartial("footer", languageCode), languageCode);
 
   return `<!doctype html>
-<html lang="${languageCode}" data-base="${basePath}">
+<html lang="${languageCode}" dir="${languages[languageCode].direction}" data-base="${basePath}">
 <head>
 ${headLines.join("\n")}
 </head>
@@ -326,13 +354,9 @@ if (renderedPages.has("/404/")) writeFileSync(join(outputDirectory, "404.html"),
 
 const indexablePages = pages.filter((page) => !page.meta.noindex).sort((first, second) => first.urlPath.localeCompare(second.urlPath));
 const sitemapEntries = indexablePages.map((page) => {
-  const alternateLinks = page.meta.alternate
-    ? [
-        ["en", page.languageCode === "en" ? page.urlPath : page.meta.alternate],
-        ["de", page.languageCode === "de" ? page.urlPath : page.meta.alternate],
-      ]
-        .map(([hreflang, path]) => `\n    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${siteConfig.siteUrl}${path}"/>`)
-        .join("")
+  const translations = translationsOf(page);
+  const alternateLinks = Object.keys(translations).length > 1
+    ? Object.entries(translations).map(([translationCode, translatedPage]) => `\n    <xhtml:link rel="alternate" hreflang="${translationCode}" href="${siteConfig.siteUrl}${translatedPage.urlPath}"/>`).join("")
     : "";
   return `  <url>\n    <loc>${siteConfig.siteUrl}${page.urlPath}</loc>${alternateLinks}\n  </url>`;
 });
@@ -361,11 +385,6 @@ checkUnique("description");
 
 for (const page of pages) {
   if (page.meta.description && page.meta.description.length > 165) buildWarnings.add(`${page.sourcePath}: description is ${page.meta.description.length} characters`);
-  if (page.meta.alternate) {
-    const alternatePage = pagesByUrl.get(page.meta.alternate);
-    if (!alternatePage) buildErrors.push(`${page.sourcePath}: alternate ${page.meta.alternate} does not exist`);
-    else if (alternatePage.meta.alternate !== page.urlPath) buildErrors.push(`${page.sourcePath}: ${page.meta.alternate} does not point back`);
-  }
 }
 
 // Internal links must resolve to a page or a file.

@@ -1,0 +1,10 @@
+<form class="launch-news" action="{{launchNewsEndpoint}}" method="post">
+  <label for="launch-email">وقتی برنامه منتشر شد، یک ایمیل بگیرید</label>
+  <div class="launch-news-row">
+    <input id="launch-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" dir="ltr">
+    <input type="hidden" name="language" value="fa">
+    <div class="visually-hidden" aria-hidden="true"><label for="launch-website">خالی بگذارید</label><input id="launch-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <button type="submit">خبرم کنید</button>
+  </div>
+  <p class="form-note">ابتدا یک پیوند تأیید می‌فرستیم. فقط یک ایمیل برای انتشار می‌فرستیم و بعد نشانی شما را پاک می‌کنیم. <a href="/privacy/#launch-news">حریم خصوصی</a></p>
+</form>

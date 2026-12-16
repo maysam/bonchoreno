@@ -1,0 +1,33 @@
+<!--
+{
+  "title": "Chore rotation calculator with away dates",
+  "short": "Chore rotation calculator",
+  "description": "Work out whose turn it is for any chore on any date. Add away dates, and people who are away are skipped without having to catch up. Free, no sign-up.",
+  "scripts": ["/tools/js/rotation.js"]
+}
+-->
+<section class="page-head">
+  <div class="wrap">
+    <h1>Chore rotation calculator</h1>
+    <p class="lead">Enter the people in turn order, how often the chore repeats and who is away when. You get a plan with the reason for every turn.</p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="tool" id="rotation-tool">
+    <p class="note noscript-note">This calculator needs JavaScript. The rule is simple enough to do by hand, though: see below.</p>
+  </div>
+</section>
+<section class="section no-print">
+  <div class="wrap prose">
+    <h2>The rules</h2>
+    <ol>
+      <li>The first date goes to the first person in the list.</li>
+      <li>Each following date goes to the next person who isn't away.</li>
+      <li>If someone is away, they are skipped and the turn after that continues from the person who did it.</li>
+      <li>If everyone is away, nobody is assigned, and the turn stays where it was.</li>
+    </ol>
+    <p>A person who was skipped doesn't catch up afterwards. Holidays are free. The flip side: someone who is often away does less, and your household may want to talk about that.</p>
+    <p>With nobody away, the number of turns never differs by more than one between people.</p>
+    <p><a href="/en/guides/how-rotation-works/">Read more about how the rotation works</a></p>
+  </div>
+</section>
