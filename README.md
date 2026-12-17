@@ -9,15 +9,30 @@ Needs Node 18 or later.
 ```sh
 npm run build     # writes dist/
 npm test          # rotation code against test/vectors/rotation.json
+OUT_DIR=docs npm run build   # write to another folder, for example docs/ for "deploy from a folder"
 npm run serve     # build, then preview on http://localhost:4321 (with the /i/{token} rewrite)
 ```
+
+## Languages
+
+| Language | Where | Direction |
+|---|---|---|
+| Farsi (default) | `/` | right to left |
+| English | `/en/` | left to right |
+| German | `/de/` | left to right |
+
+Page files live in `pages/` (Farsi), `pages/en/` and `pages/de/`. Pages in different languages are linked as translations when they have the same path, for example `pages/tools/chore-chart/` and `pages/en/tools/chore-chart/`. When the paths differ, give both pages the same `"key"` in the front matter (`pages/de/tools/putzplan/` uses `"key": "/tools/chore-chart/"`). From that the build creates the language switcher, `hreflang` links (`x-default` is Farsi) and the sitemap. A page missing in one language links to that language's home page.
+
+Farsi notes: the layout uses logical CSS properties (`margin-inline-start` and so on), so it flips by itself. No letter-spacing on Farsi text (it breaks the joined letters). Dates in the tools use the Gregorian calendar (`fa-u-ca-gregory`) to match the date inputs, with Persian digits. Fonts stay system fonts: Vazirmatn is first in the stack and used only if installed.
+
+To add a language: add it to `languages` in `build/build.mjs`, add partials `header`, `footer` and `launch-news` for it, a folder in `pages/`, store labels, strings in both tools, and `static/assets/og-xx.png`.
 
 ## Layout
 
 ```
 landing/
-  pages/            one file per URL: pages/tools/rotation/index.html → /tools/rotation/
-    de/             German pages (/de/...)
+  pages/            one file per URL: pages/tools/rotation/index.html → /tools/rotation/ (Farsi)
+    en/  de/        English (/en/...) and German (/de/...) pages
     i/              invitation page, served for every /i/{token}
   build/
     build.mjs       adds header, footer, metadata, JSON-LD, sitemap.xml, robots.txt; runs the checks
@@ -40,7 +55,7 @@ Every page starts with a JSON comment:
   "title": "Chore app for couples",            unique, becomes "… · BonChoreNo" (or use fullTitle)
   "short": "Couples",                          breadcrumb name
   "description": "…",                          unique, at most about 160 characters
-  "alternate": "/de/for/couples/",             the other language; must point back (hreflang)
+  "key": "/tools/chore-chart/",                only when the translation has a different path
   "scripts": ["/tools/js/chore-chart.js"],     module scripts, only for tools
   "app": true,                                 adds MobileApplication structured data
   "noindex": true, "noReferrer": true          for /i/ and 404
@@ -60,7 +75,7 @@ It fails on: duplicate or missing titles and descriptions, broken internal links
 |---|---|
 | Real domain (now `bonchoreno.com`) | `build/site.config.json`, `nginx.conf` (form-action), `.well-known/apple-app-site-association` |
 | Launch-news endpoint with confirmed opt-in on the API. The form posts `email`, `language` and the honeypot `website`; the endpoint must redirect back to the site | `launchNewsEndpoint` in `site.config.json` |
-| Real Today screenshots, EN and DE, 360×780 | `static/assets/screenshots/today-en.avif` + `.png`, `today-de.avif` + `.png`. They appear on the home pages automatically, and the "Start in two minutes" card hides |
+| Real Today screenshots, FA, EN and DE, 360×780 | `static/assets/screenshots/today-fa.avif` + `.png`, and the same for `en` and `de`. They appear on the home pages automatically, and the "Start in two minutes" card hides |
 | Register number and VAT ID, legal check of imprint, privacy and terms | `pages/imprint/`, `pages/de/imprint/`, `pages/privacy/`, `pages/de/privacy/`, `pages/terms/` (marked `TODO(legal)`) |
 | Google Play rule for web deletion requests | `pages/delete-account/` |
 | Play App Signing SHA-256 fingerprint | `static/.well-known/assetlinks.json` |
@@ -99,6 +114,6 @@ nginx sets the Content-Security-Policy, HSTS and other headers, rewrites `/i/{to
 
 ## Pages in this version
 
-Home, features (chores, rewards, shopping), for couples, families and roommates, free tools (chore chart generator, rotation calculator), cleaning checklist printable, two guides, privacy, terms, support, delete account, imprint, invitation, 404. German: home, for couples, Putzplan-Generator, Impressum, Datenschutz.
+Farsi and English: home, features (chores, rewards, shopping), for couples, families and roommates, free tools (chore chart generator, rotation calculator), cleaning checklist printable, two guides, privacy, terms, support, delete account, imprint. German: home, for couples, Putzplan-Generator, Impressum, Datenschutz. Language-neutral (Farsi, with a line in English and German): invitation, 404. The Farsi legal pages are translations and say that the German or English version prevails; they need a legal check.
 
 Expenses and routines get pages only when they exist in the app (Phase 2).

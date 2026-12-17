@@ -1,9 +1,20 @@
 // Chore rotation calculator: who does a chore on which date, with away dates.
-import { roundRobin, datesEvery, todayIso, isValidIsoDate, encodeState, decodeState, formatDate } from "./rotation-core.js";
+import { roundRobin, datesEvery, todayIso, isValidIsoDate, encodeState, decodeState, formatDate, formatNumber } from "./rotation-core.js";
 import { element, uniqueId, textListEditor, copyCurrentLink, announce } from "./tool-ui.js";
 
-const languageCode = document.documentElement.lang === "de" ? "de" : "en";
+const languageCode = ["fa", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
 const strings = {
+  fa: {
+    people: "افراد، به ترتیب نوبت", person: "نفر", addPerson: "افزودن نفر", remove: "حذف", moveUp: "بالا", moveDown: "پایین",
+    chore: "کار", chorePlaceholder: "نظافت حمام", schedule: "برنامه", firstDate: "اولین تاریخ", every: "تکرار هر", days: "روز", weeks: "هفته",
+    count: "تعداد تاریخ‌ها", away: "تاریخ‌های غیبت", awayHint: "هر کس در یک تاریخ نباشد رد می‌شود و بعداً جبران نمی‌کند.", addAway: "افزودن غیبت",
+    who: "چه کسی", from: "از", to: "تا", result: "چرخش نوبت", date: "تاریخ", reasonColumn: "چرا",
+    nextInTurn: (previous) => previous ? `نوبت بعدی. دفعه‌ی قبل ${previous} انجام داد.` : "اولین نوبت.",
+    skippedAway: (names, until) => `${names} ${names.includes(" و ") ? "نیستند" : "نیست"}${until ? ` تا ${until}` : ""}، پس نوبت جلو می‌رود.`,
+    everyoneAway: "همه نیستند. کسی تعیین نشده.", totals: "تعداد نوبت هر نفر",
+    copyLink: "کپی پیوند این برنامه", print: "چاپ", linkCopied: "پیوند کپی شد. هر کس آن را داشته باشد این برنامه را می‌بیند.", linkCopyFailed: "کپی نشد. نشانی را از مرورگر کپی کنید.",
+    and: "و", nobody: "هیچ‌کس", needPeople: "دست‌کم یک نفر اضافه کنید.", defaultPeople: ["آنا", "بن"], defaultChore: "نظافت حمام",
+  },
   en: {
     people: "People, in turn order", person: "Person", addPerson: "Add person", remove: "Remove", moveUp: "Move up", moveDown: "Move down",
     chore: "Chore", chorePlaceholder: "Clean the bathroom", schedule: "Schedule", firstDate: "First date", every: "Repeat every", days: "days", weeks: "weeks",
@@ -66,7 +77,7 @@ function displayName(index) {
 
 function joinNames(names) {
   if (names.length <= 1) return names.join("");
-  return `${names.slice(0, -1).join(", ")} ${strings.and} ${names[names.length - 1]}`;
+  return `${names.slice(0, -1).join(languageCode === "fa" ? "، " : ", ")} ${strings.and} ${names[names.length - 1]}`;
 }
 
 // ---------- Form ----------
@@ -219,7 +230,7 @@ function renderResult() {
       ]),
     ]),
     element("h3", { text: strings.totals }),
-    element("ul", { class: "check-list" }, order.map((member) => element("li", { text: `${displayName(Number(member))}: ${turnCounts.get(member)}` }))),
+    element("ul", { class: "check-list" }, order.map((member) => element("li", { text: `${displayName(Number(member))}: ${formatNumber(turnCounts.get(member), languageCode)}` }))),
   );
 }
 

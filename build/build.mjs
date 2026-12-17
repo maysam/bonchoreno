@@ -13,7 +13,7 @@ const landingDirectory = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDirectory = join(landingDirectory, "pages");
 const staticDirectory = join(landingDirectory, "static");
 const partialsDirectory = join(landingDirectory, "build", "partials");
-const outputDirectory = join(landingDirectory, "dist");
+const outputDirectory = join(landingDirectory, process.env.OUT_DIR || "dist");
 const siteConfig = JSON.parse(readFileSync(join(landingDirectory, "build", "site.config.json"), "utf8"));
 
 // A site served under a subpath (GitHub project pages: https://user.github.io/repo) needs

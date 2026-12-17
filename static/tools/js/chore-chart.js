@@ -1,9 +1,18 @@
 // Chore chart generator: a printable weekly chart with turns filled in.
-import { roundRobin, addDays, weekdayOf, todayIso, isValidIsoDate, encodeState, decodeState, formatDate } from "./rotation-core.js";
+import { roundRobin, addDays, weekdayOf, todayIso, isValidIsoDate, encodeState, decodeState, formatDate, formatNumber } from "./rotation-core.js";
 import { element, uniqueId, textListEditor, copyCurrentLink, announce } from "./tool-ui.js";
 
-const languageCode = document.documentElement.lang === "de" ? "de" : "en";
+const languageCode = ["fa", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "en";
 const strings = {
+  fa: {
+    people: "افراد", person: "نفر", addPerson: "افزودن نفر", remove: "حذف", moveUp: "بالا", moveDown: "پایین",
+    chores: "کارها", chore: "کار", addChore: "افزودن کار", howOften: "هر چند وقت", everyDay: "هر روز",
+    weekly: (weekdayName) => `هر ${weekdayName}`, options: "جدول", startDate: "هفته شروع می‌شود از", weeks: "تعداد هفته‌ها",
+    chartTitle: "جدول کارها", weekOf: (dateText) => `هفته‌ی ${dateText}`, total: "تعداد کارهای هر نفر", choreColumn: "کار",
+    copyLink: "کپی پیوند این جدول", print: "چاپ", linkCopied: "پیوند کپی شد. هر کس آن را داشته باشد این جدول را می‌بیند.", linkCopyFailed: "کپی نشد. نشانی را از مرورگر کپی کنید.",
+    defaultPeople: ["آنا", "بن"], defaultChores: [["شستن ظرف‌ها", "d"], ["بیرون بردن زباله", "1"], ["لباس‌شویی", "3"], ["جاروبرقی", "6"], ["نظافت حمام", "6"]],
+    choreCount: (count) => `${formatNumber(count, "fa")} کار`,
+  },
   en: {
     people: "People", person: "Person", addPerson: "Add person", remove: "Remove", moveUp: "Move up", moveDown: "Move down",
     chores: "Chores", chore: "Chore", addChore: "Add chore", howOften: "How often", everyDay: "Every day",

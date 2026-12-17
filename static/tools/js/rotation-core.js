@@ -90,6 +90,15 @@ export function decodeState(encodedText) {
   }
 }
 
+// Farsi uses the Gregorian calendar here, because the date inputs are Gregorian.
+export function intlLocale(languageCode) {
+  return languageCode === "fa" ? "fa-u-ca-gregory" : languageCode;
+}
+
 export function formatDate(isoDate, languageCode, options) {
-  return new Intl.DateTimeFormat(languageCode, { timeZone: "UTC", ...options }).format(parseIsoDate(isoDate));
+  return new Intl.DateTimeFormat(intlLocale(languageCode), { timeZone: "UTC", ...options }).format(parseIsoDate(isoDate));
+}
+
+export function formatNumber(value, languageCode) {
+  return new Intl.NumberFormat(intlLocale(languageCode)).format(value);
 }
