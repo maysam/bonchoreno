@@ -7,6 +7,14 @@
 - Language switcher with two links per page. Translations are matched by path or by a `"key"` in the front matter, and the build derives `hreflang` (`x-default` is Farsi) and the sitemap from that. The old `"alternate"` field is gone.
 - `OUT_DIR` environment variable for the build output folder (default `dist`).
 
+### Mobile pass (same day, second round)
+- Menu is a row of tappable chips with an edge fade on phones, instead of a bare text row.
+- Chore rows in the chart tool stack on phones (name on its own line), so names and days are no longer cut off.
+- The chart table keeps its chore column pinned while the days scroll sideways.
+- Larger tap targets for footer links, breadcrumbs and the logo; tighter Farsi line height in compact blocks; no tap delay on buttons.
+- Long words and email addresses break (and German hyphenates), which fixed sideways scrolling on the German privacy and imprint pages at 320 px.
+- Checked every page in the sitemap (47) plus the invitation and 404 pages at 375 px and 320 px: no horizontal scrolling.
+
 ### Changed
 - CSS uses logical properties, so the layout flips for right to left. Farsi text gets no letter-spacing and a taller line height.
 - Mobile: tighter spacing, single-column cards, stacked store buttons and launch form, and larger tap targets. Fixed a grid column in the tool lists that made the chore chart page 443 px wide on a 375 px screen. Checked at 375 px and 320 px: no horizontal scrolling on 10 sampled pages.

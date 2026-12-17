@@ -350,3 +350,69 @@ noscript .note, .noscript-note { display: block; }
 .brand { min-height: 2.75rem; }
 .repeat-list { grid-template-columns: minmax(0, 1fr); }
 .repeat-list li { min-width: 0; }
+
+/* ---------- Touch and phone refinements ---------- */
+
+a, button, summary, select, input { -webkit-tap-highlight-color: rgb(31 111 92 / 0.15); }
+button, .button, summary, select, input[type="date"] { touch-action: manipulation; }
+
+@media (max-width: 52rem) {
+  /* Menu as a row of chips that scrolls sideways, with a fade at the edge that has more. */
+  .site-nav {
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent 100%);
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+  }
+  [dir="rtl"] .site-nav {
+    -webkit-mask-image: linear-gradient(to left, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent 100%);
+            mask-image: linear-gradient(to left, transparent 0, #000 0.75rem, #000 calc(100% - 1.5rem), transparent 100%);
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav ul { gap: 0.5rem; padding-block: 0.25rem 0.6rem; }
+  .site-nav li { scroll-snap-align: start; }
+  .site-nav a {
+    padding: 0.5rem 0.95rem; min-height: 2.75rem; display: inline-flex; align-items: center;
+    border-radius: 999px; background: var(--surface-sunk); border: 1px solid var(--hairline);
+  }
+  .site-nav a:hover { text-decoration: none; }
+}
+
+@media (max-width: 40rem) {
+  .site-footer li a { padding-block: 0.55rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .breadcrumb ol { padding-top: 0.75rem; }
+  .breadcrumb a { padding-block: 0.4rem; display: inline-block; }
+  .faq-item summary { padding-block: 1.2rem; }
+  .link-cards a { padding: 1.1rem 1.2rem; }
+  /* Chart: keep the chore name visible while the days scroll. */
+  .chart-table th:first-child, .chart-table td:first-child {
+    position: sticky; inset-inline-start: 0; background: var(--surface); z-index: 1; min-width: 6.5rem;
+    box-shadow: 1px 0 0 var(--hairline);
+  }
+  .chart-table thead th:first-child { background: var(--surface-sunk); }
+  .chart-table th[scope="row"] { background: var(--surface-sunk); }
+  :lang(fa) .link-cards span, :lang(fa) .pillar p, :lang(fa) .faq-item p { line-height: 1.75; }
+}
+
+@media (max-width: 24rem) {
+  h1 { font-size: 2rem; }
+  .store-button { flex-basis: 100%; }
+  .tool { padding: 1rem; }
+}
+
+@media (hover: none) {
+  .site-nav a:hover, .language-switch:hover { text-decoration: none; color: inherit; }
+}
+
+@media (max-width: 40rem) {
+  /* Chore rows: name on its own line, then day and delete button. */
+  .repeat-list.chore-rows li { flex-wrap: wrap; row-gap: 0.4rem; padding-bottom: 0.6rem; border-bottom: 1px dotted var(--hairline); }
+  .repeat-list.chore-rows li input[type="text"] { flex: 1 1 100%; }
+  .repeat-list.chore-rows li select { flex: 1 1 0; }
+}
+
+/* Long words (German compounds, email addresses) must never widen the page. */
+h1, h2, h3, p, li, td, th, a, summary, label { overflow-wrap: anywhere; }
+:lang(de) h1, :lang(de) h2, :lang(de) p, :lang(de) li, :lang(en) p, :lang(en) li { hyphens: auto; overflow-wrap: break-word; }

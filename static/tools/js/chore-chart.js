@@ -73,7 +73,7 @@ function displayName(index) {
 
 // ---------- Chore editor ----------
 
-const choreListNode = element("ul", { class: "repeat-list" });
+const choreListNode = element("ul", { class: "repeat-list chore-rows" });
 const addChoreButton = element("button", { type: "button", class: "button-quiet button-small", text: `+ ${strings.addChore}`,
   onclick: () => { state.chores.push(["", "d"]); renderChoreList(state.chores.length - 1); update(); } });
 
